@@ -1,0 +1,76 @@
+.chess-board-wrapper {
+  display: inline-block;
+  padding: 10px;
+  border-radius: 22px;
+  /* 草地色边框，呼应"小兔子吃萝卜"主题 */
+  background: #bbf7d0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chess-board {
+  position: relative;
+  display: grid;
+  width: min(86vw, 460px);
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 棋格：用 margin 在网格轨道内形成间隙，使浮层仍能精确对齐轨道 */
+.chess-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 3px;
+  border-radius: 12px;
+}
+
+.chess-cell--light {
+  background: #fef9c3;
+}
+
+.chess-cell--dark {
+  background: #fde68a;
+}
+
+.chess-cell--danger {
+  background: rgba(220, 38, 38, 0.4);
+}
+
+.chess-cell__icon {
+  font-size: clamp(28px, 8vw, 44px);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 浮层小兔子：宽高为一个格子，通过 transform 平移到目标格 */
+.chess-rabbit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 10;
+  touch-action: none; /* 触屏拖拽时禁止滚动 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chess-rabbit--dragging {
+  cursor: grabbing;
+  z-index: 20;
+}
+
+.chess-rabbit__icon {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  transition: transform 0.2s ease;
+}
+
+.chess-rabbit--dragging .chess-rabbit__icon {
+  transform: scale(1.15);
+}
