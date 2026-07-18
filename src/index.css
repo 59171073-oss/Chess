@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2A2050 0%, #3B2F6B 50%, #2A2050 100%);
+  background-attachment: fixed;
+}
+
+/* 棋盘格子样式 */
+.chess-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+  user-select: none;
+}
+
+.chess-square-light {
+  background-color: #F0D9B5;
+}
+
+.chess-square-dark {
+  background-color: #B58863;
+}
+
+.chess-piece {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s;
+  user-select: none;
+}
+
+.chess-piece:hover {
+  transform: scale(1.15);
+}
+
+.chess-piece-white {
+  color: #ffffff;
+  text-shadow: 0 0 3px #000, 0 0 5px rgba(0,0,0,0.5);
+}
+
+.chess-piece-black {
+  color: #1a1a1a;
+  text-shadow: 0 0 3px rgba(255,255,255,0.3);
+}
+
+/* 可走位置标记 */
+.move-indicator {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background-color: rgba(82, 183, 136, 0.6);
+  pointer-events: none;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.move-indicator-capture {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 107, 107, 0.7);
+  pointer-events: none;
+}
+
+/* 选中高亮 */
+.selected-highlight {
+  box-shadow: inset 0 0 0 4px rgba(244, 196, 48, 0.8);
+}
+
+/* 星星标记 */
+.star-marker {
+  position: absolute;
+  font-size: clamp(20px, 3vw, 32px);
+  animation: float 3s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(244, 196, 48, 0.8));
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 196, 48, 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 196, 48, 0.8);
+}
+
+/* 按钮通用样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #F4C430 0%, #E6A800 100%);
+  color: #2A2050;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 0 #B8860B, 0 6px 15px rgba(0,0,0,0.3);
+  font-family: "Baloo 2", sans-serif;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #B8860B, 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #B8860B, 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #6c5ce7 0%, #5a4fcf 100%);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 3px 0 #4834d4, 0 5px 12px rgba(0,0,0,0.3);
+  font-family: "Baloo 2", sans-serif;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #4834d4, 0 7px 16px rgba(0,0,0,0.4);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #4834d4, 0 3px 8px rgba(0,0,0,0.3);
+}
